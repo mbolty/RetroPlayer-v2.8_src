@@ -6,6 +6,7 @@ import android.media.MediaCodec
 import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.net.Uri
+import android.os.StatFs
 import java.io.BufferedOutputStream
 import java.io.File
 import java.io.FileOutputStream
@@ -40,7 +41,8 @@ object NativeAudioTranscoder {
                 return wavFile
             }
 
-            pruneCacheIfNeeded(dir)
+            val canContinue = pruneCacheIfNeeded(dir)
+            if (!canContinue) return null
 
             val tmpFile = File(dir, "$key.wav.tmp")
             if (tmpFile.exists()) tmpFile.delete()
@@ -59,20 +61,39 @@ object NativeAudioTranscoder {
         }
     }
 
-    private fun pruneCacheIfNeeded(dir: File) {
-        try {
-            val files = dir.listFiles { f -> f.isFile && f.name.endsWith(".wav") } ?: return
+    private fun computeCacheLimitBytes(availableBytes: Long): Long {
+        return when {
+            availableBytes < 120L * 1024L * 1024L -> 0L
+            availableBytes < 300L * 1024L * 1024L -> 55L * 1024L * 1024L
+            availableBytes < 700L * 1024L * 1024L -> 95L * 1024L * 1024L
+            else -> MAX_CACHE_BYTES
+        }
+    }
+
+    private fun pruneCacheIfNeeded(dir: File): Boolean {
+        return try {
+            val availableBefore = StatFs(dir.absolutePath).availableBytes
+            val limitBytes = computeCacheLimitBytes(availableBefore)
+            val files = dir.listFiles { f -> f.isFile && (f.name.endsWith(".wav") || f.name.endsWith(".tmp")) }
+                ?: emptyArray()
+
             var total = files.sumOf { it.length() }
-            if (total <= MAX_CACHE_BYTES) return
-            val sortedOldestFirst = files.sortedBy { it.lastModified() }
-            for (f in sortedOldestFirst) {
-                val len = f.length()
-                if (f.delete()) {
-                    total -= len
+            if (total > limitBytes) {
+                val targetBytes = (limitBytes * 0.75).toLong()
+                val sortedOldestFirst = files.sortedBy { it.lastModified() }
+                for (f in sortedOldestFirst) {
+                    val len = f.length()
+                    if (f.delete()) {
+                        total -= len
+                    }
+                    if (total <= targetBytes) break
                 }
-                if (total <= MAX_CACHE_BYTES * 0.75) break
             }
+
+            val availableAfter = StatFs(dir.absolutePath).availableBytes
+            availableAfter >= 12L * 1024L * 1024L
         } catch (_: Exception) {
+            true
         }
     }
 

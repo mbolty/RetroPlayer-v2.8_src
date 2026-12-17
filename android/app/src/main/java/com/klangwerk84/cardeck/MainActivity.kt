@@ -2272,8 +2272,24 @@ class MainActivity : AppCompatActivity() {
             systemReceiverRegistered = false
         }
         ioExecutor.shutdownNow()
-        stopService(Intent(this, AudioPlaybackService::class.java))
-        webView.destroy()
+        try {
+            stopService(Intent(this, AudioPlaybackService::class.java))
+        } catch (_: Exception) {
+        }
+        if (::webView.isInitialized) {
+            try {
+                webView.stopLoading()
+                webView.onPause()
+                webView.removeJavascriptInterface("AndroidAudioBridge")
+                (webView.parent as? ViewGroup)?.removeView(webView)
+                webView.clearHistory()
+                webView.removeAllViews()
+                webView.destroy()
+            } catch (_: Exception) {
+            }
+        }
+        rootContainer?.removeAllViews()
+        rootContainer = null
         super.onDestroy()
     }
 
