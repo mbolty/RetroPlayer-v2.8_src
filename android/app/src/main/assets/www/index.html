@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>80sPlayer</title>
+    <meta name="description" content="Reproductor de música radio-casete de coche años 80 con VU meters analógicos ámbar, ecualizador clásico, efectos de cinta y reproducción en segundo plano." />
+    <meta property="og:title" content="80sPlayer" />
+    <meta property="og:description" content="Reproductor de música radio-casete de coche años 80 con VU meters analógicos ámbar, ecualizador clásico, efectos de cinta y reproducción en segundo plano." />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <script type="module" crossorigin src="/assets/index-BjD2RuO_.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-8NYhOIhZ.css">
+  </head>
+  <body class="bg-[#08090b] text-[#f4ede0] antialiased selection:bg-amber-500/30 selection:text-amber-200 overflow-hidden">
+    <div id="boot-splash" style="position:fixed;inset:0;z-index:9999;background:#08090c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .28s ease;">
+      <style>@keyframes spinCassetteReel{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.boot-reel{transform-box:fill-box;transform-origin:50%;animation:2.1s linear infinite spinCassetteReel}</style>
+      <svg viewBox="0 0 360 228" style="width:min(72vw,340px);height:auto;filter:drop-shadow(0 14px 32px rgba(0,0,0,0.85)) drop-shadow(0 0 28px rgba(255,176,40,0.16));">
+        <defs>
+          <linearGradient id="whiteShell" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#faf8f4"/>
+            <stop offset="100%" stop-color="#e3ded2"/>
+          </linearGradient>
+        </defs>
+        <rect x="4" y="4" width="352" height="220" rx="14" fill="url(#whiteShell)" stroke="#cfc7b8" stroke-width="2"/>
+        <circle cx="18" cy="18" r="5" fill="#b6bec9"/>
+        <circle cx="342" cy="18" r="5" fill="#b6bec9"/>
+        <circle cx="18" cy="210" r="5" fill="#b6bec9"/>
+        <circle cx="342" cy="210" r="5" fill="#b6bec9"/>
+        <rect x="30" y="24" width="300" height="148" rx="8" fill="#eae4d7"/>
+        <text x="180" y="40" text-anchor="middle" fill="#73512b" font-family="monospace" font-size="9" font-weight="700" letter-spacing="2">HIGH BIAS CrO2 · C-90</text>
+        <text x="180" y="66" text-anchor="middle" fill="#181b22" font-family="sans-serif" font-size="22" font-weight="800" letter-spacing="2">80'S PLAYER</text>
+        <rect x="30" y="76" width="300" height="6" fill="#f59e0b"/>
+        <rect x="30" y="82" width="300" height="6" fill="#ea580c"/>
+        <rect x="30" y="88" width="300" height="6" fill="#b91c1c"/>
+        <rect x="66" y="102" width="228" height="58" rx="15" fill="#14171e"/>
+        <circle cx="118" cy="131" r="24" fill="#2a1b12"/>
+        <circle cx="242" cy="131" r="21" fill="#2a1b12"/>
+        <g class="boot-reel">
+          <circle cx="118" cy="131" r="17" fill="#f7f5f0"/>
+          <circle cx="118" cy="131" r="9.5" fill="#14171e"/>
+          <path d="M118 121v5M118 136v5M109.5 126l4.2 2.4M122.3 133.6l4.2 2.4M126.5 126l-4.2 2.4M113.7 133.6l-4.2 2.4" stroke="#f7f5f0" stroke-width="2.4"/>
+        </g>
+        <g class="boot-reel">
+          <circle cx="242" cy="131" r="17" fill="#f7f5f0"/>
+          <circle cx="242" cy="131" r="9.5" fill="#14171e"/>
+          <path d="M242 121v5M242 136v5M233.5 126l4.2 2.4M246.3 133.6l4.2 2.4M250.5 126l-4.2 2.4M237.7 133.6l-4.2 2.4" stroke="#f7f5f0" stroke-width="2.4"/>
+        </g>
+        <polygon points="78,184 282,184 298,224 62,224" fill="#dad3c5"/>
+        <circle cx="116" cy="208" r="7" fill="#1d2028"/>
+        <circle cx="244" cy="208" r="7" fill="#1d2028"/>
+      </svg>
+      <div style="font-family:monospace;font-size:12px;font-weight:700;letter-spacing:0.2em;color:#ffb627;">CARGANDO SISTEMA DE AUDIO...</div>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>

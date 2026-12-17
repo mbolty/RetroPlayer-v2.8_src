@@ -1,0 +1,6 @@
+{
+  "name": "Klangwerk '84 — Retro Car Deck",
+  "description": "Reproductor de música estilo radio-casete de coche años 80 con VU meters analógicos ámbar, ecualizador clásico, efectos de cinta, sonidos mecánicos reales y reproducción en segundo plano.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,314 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'DIN Alternate', 'Bahnschrift', 'Oswald', 'Roboto Condensed', 'Segoe UI', system-ui, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', 'Segoe UI', 'Noto Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Roboto Mono', ui-monospace, 'SFMono-Regular', monospace;
+    --amber-intensity: 0.85;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: var(--font-sans);
+    background-color: #07080a;
+    color: #f4ede0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brushed silver aluminum metallic frame for retro 80s car head-unit bezel */
+.silver-aluminum-frame {
+  background-color: #c5ccd5;
+  background-image:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0.06) 28%,
+      transparent 48%,
+      rgba(255, 255, 255, 0.24) 68%,
+      transparent 86%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(40, 48, 60, 0.045) 1px,
+      rgba(40, 48, 60, 0.045) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(
+      180deg,
+      #e6ebf0 0%,
+      #cdd4dd 18%,
+      #dfe4eb 36%,
+      #aeb6c2 68%,
+      #c9d0d9 86%,
+      #97a0ad 100%
+    );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 1px 0 0 rgba(255, 255, 255, 0.55),
+    inset -1px 0 0 rgba(64, 72, 84, 0.45),
+    inset 0 -2px 4px rgba(34, 40, 48, 0.65);
+}
+
+.silver-screw {
+  background: linear-gradient(145deg, #f5f7fa 0%, #b5bec9 55%, #737c89 100%);
+  border: 1px solid #58616f;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+.beech-wood-well {
+  background-color: #7c4920;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 208, 154, 0.16), transparent 62%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(36, 15, 4, 0.085) 0px,
+      rgba(36, 15, 4, 0.085) 2px,
+      transparent 2px,
+      transparent 7px,
+      rgba(255, 206, 150, 0.04) 7px,
+      rgba(255, 206, 150, 0.04) 10px,
+      transparent 10px,
+      transparent 17px
+    ),
+    repeating-linear-gradient(
+      92deg,
+      rgba(44, 20, 6, 0.11) 0px,
+      rgba(44, 20, 6, 0.11) 1px,
+      transparent 1px,
+      transparent 11px
+    ),
+    linear-gradient(
+      180deg,
+      #965d30 0%,
+      #844e23 26%,
+      #73411b 58%,
+      #7e4a20 82%,
+      #5f3413 100%
+    );
+  border: 1px solid #3c200b;
+  box-shadow:
+    inset 0 3px 12px rgba(20, 9, 2, 0.68),
+    inset 0 -2px 8px rgba(20, 9, 2, 0.45),
+    0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Tactile brushed-silver 80s cassette deck push-button matching the outer bezel */
+.deck-key {
+  background-color: #cbd2db;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      rgba(40, 48, 60, 0.05) 1px,
+      rgba(40, 48, 60, 0.05) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #f2f5f8 0%, #dce2ea 24%, #c5cdd7 68%, #a6b0bd 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    inset 0 -2px 0 rgba(62, 70, 82, 0.42),
+    0 3px 6px rgba(34, 18, 6, 0.46);
+  border: 1px solid #697280;
+  color: #1a1f28;
+  transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1), border-color 150ms ease;
+}
+
+.deck-key:hover {
+  border-color: #464e5a;
+}
+
+.deck-key:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 0 2px 4px rgba(38, 44, 54, 0.55),
+    0 1px 2px rgba(34, 18, 6, 0.4);
+}
+
+.deck-key-active {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.14) 0px,
+      rgba(255, 255, 255, 0.14) 1px,
+      rgba(40, 48, 60, 0.05) 1px,
+      rgba(40, 48, 60, 0.05) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    linear-gradient(180deg, #f7efe0 0%, #e5d8c0 30%, #cdbda2 72%, #b2a288 100%);
+  border-color: #9e6508;
+  color: #171b22;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 250, 236, 0.96),
+    inset 0 -2px 0 rgba(88, 56, 10, 0.38),
+    0 0 calc(10px * var(--amber-intensity)) rgba(255, 176, 0, calc(0.32 * var(--amber-intensity))),
+    0 3px 6px rgba(34, 18, 6, 0.46);
+}
+
+/* Amber illuminated text & glow scaled by night dimmer */
+.amber-glow-text {
+  color: rgba(255, 186, 38, calc(0.5 + 0.5 * var(--amber-intensity)));
+  text-shadow: 0 0 calc(10px * var(--amber-intensity)) rgba(255, 165, 0, calc(0.45 * var(--amber-intensity)));
+}
+
+/* Custom sleek dark scrollbar for Library list */
+.deck-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.deck-scroll::-webkit-scrollbar-track {
+  background: #0a0b0e;
+}
+
+.deck-scroll::-webkit-scrollbar-thumb {
+  background: #3a3228;
+  border-radius: 3px;
+}
+
+.deck-scroll::-webkit-scrollbar-thumb:hover {
+  background: #ffb000;
+}
+
+/* Range input styling for antique brushed-aluminum EQ, Volume & Track fader knobs */
+input[type="range"].retro-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].retro-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #050608 0%, #0d1015 55%, #161a21 100%);
+  border: 1px solid #3c2918;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.95),
+    0 1px 0 rgba(255, 225, 190, 0.12);
+}
+
+input[type="range"].retro-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background-color: #cbd3dd;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent calc(50% - 1.5px),
+      #14181f calc(50% - 1.5px),
+      #14181f calc(50% + 1.5px),
+      transparent calc(50% + 1.5px),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.08) 28%,
+      rgba(35, 42, 52, 0.08) 72%,
+      rgba(25, 30, 38, 0.48) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #8f99a7 0%,
+      #d7dee6 18%,
+      #f6f8fb 42%,
+      #c6ced8 58%,
+      #e6ebf1 82%,
+      #87919f 100%
+    );
+  border: 1px solid #596270;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(45, 52, 62, 0.55),
+    0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+/* Enlarged brushed-aluminum fader knobs exclusively for Volume & Track Progress */
+input[type="range"].retro-slider-lg {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].retro-slider-lg::-webkit-slider-runnable-track {
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #040507 0%, #0d1016 55%, #181d25 100%);
+  border: 1px solid #352110;
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.96),
+    0 1px 0 rgba(255, 225, 190, 0.14);
+}
+
+input[type="range"].retro-slider-lg::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 34px;
+  height: 32px;
+  margin-top: -11px;
+  border-radius: 3px;
+  background-color: #cbd3dd;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent calc(50% - 2px),
+      #14181f calc(50% - 2px),
+      #14181f calc(50% + 2px),
+      transparent calc(50% + 2px),
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.76) 0%,
+      rgba(255, 255, 255, 0.10) 28%,
+      rgba(35, 42, 52, 0.10) 72%,
+      rgba(22, 27, 35, 0.52) 100%
+    ),
+    linear-gradient(
+      90deg,
+      #8b95a3 0%,
+      #d7dee6 18%,
+      #f6f8fb 42%,
+      #c6ced8 58%,
+      #e6ebf1 82%,
+      #838d9b 100%
+    );
+  border: 1px solid #596270;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(45, 52, 62, 0.6),
+    0 3px 7px rgba(0, 0, 0, 0.88);
+}
