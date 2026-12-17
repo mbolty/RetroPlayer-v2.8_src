@@ -50,7 +50,7 @@ const MAJOR_TICKS = [
 const MINOR_TICK_ANGLES = [-42.5, -29, -17, -4.5, 8, 20, 32, 44];
 
 const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef, nightBrightness }) => {
-  const glowAlpha = 0.25 + nightBrightness * 0.75;
+  const glowAlpha = 0.3 + nightBrightness * 0.7;
 
   const normalArcPath = describeArc(CX, CY, ARC_R, START_ANGLE, ZERO_ANGLE);
   const overloadArcPath = describeArc(CX, CY, ARC_R, ZERO_ANGLE, END_ANGLE);
@@ -59,35 +59,31 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
 
   return (
     <div
-      className="relative flex-1 rounded-md border border-[#2c3038] bg-[#090a0d] p-1.5 overflow-hidden shadow-inner"
+      className="relative flex-1 rounded-md border border-[#343944] bg-[#111419] p-1 overflow-hidden shadow-[inset_0_2px_8px_rgba(0,0,0,0.9)]"
       style={{
-        boxShadow: `inset 0 2px 14px rgba(0,0,0,0.92), 0 0 ${Math.round(18 * nightBrightness)}px rgba(255, 176, 0, ${0.14 * nightBrightness})`,
+        boxShadow: `inset 0 2px 10px rgba(0,0,0,0.92), 0 0 ${Math.round(14 * nightBrightness)}px rgba(255, 194, 72, ${0.14 * nightBrightness})`,
       }}
     >
-      {/* Warm incandescent amber dial window */}
+      {/* Warm creamy incandescent amber VU dial window */}
       <div
-        className="relative w-full h-32 sm:h-36 rounded-sm overflow-hidden border border-black/85"
+        className="relative w-full h-24 sm:h-28 lg:h-32 rounded-[3px] overflow-hidden border border-[#1b1003]"
         style={{
-          background: `radial-gradient(ellipse at 50% 94%, rgba(255, 190, 38, ${0.96 * glowAlpha}) 0%, rgba(226, 138, 14, ${0.9 * glowAlpha}) 55%, rgba(108, 60, 8, ${0.94 * glowAlpha}) 92%, rgba(32, 18, 4, 0.98) 100%)`,
+          background: `radial-gradient(ellipse at 50% 88%, rgba(255, 240, 184, ${0.98 * glowAlpha}) 0%, rgba(248, 198, 92, ${0.95 * glowAlpha}) 44%, rgba(212, 134, 34, ${0.96 * glowAlpha}) 80%, rgba(132, 72, 12, 0.98) 100%)`,
         }}
       >
-        {/* Subtle tungsten lamp hotspot at top-center */}
+        {/* Soft inner bezel vignette */}
         <div
-          className="pointer-events-none absolute inset-x-8 -top-3 h-7 rounded-full blur-md"
+          className="pointer-events-none absolute inset-0"
           style={{
-            background: `rgba(255, 228, 140, ${0.52 * glowAlpha})`,
+            boxShadow: 'inset 0 3px 10px rgba(68, 32, 4, 0.55), inset 0 -2px 6px rgba(68, 32, 4, 0.35)',
           }}
         />
 
-        {/* Floating corner Channel label & Peak LED so SVG uses 100% of container height */}
-        <span className="pointer-events-none absolute top-1.5 left-2 z-10 font-display text-[11px] font-bold tracking-widest text-[#231403]/90">
-          CH-{channel}
-        </span>
+        {/* Minimal corner peak LED */}
         <div className="pointer-events-none absolute top-1.5 right-2 z-10 flex items-center gap-1">
-          <span className="font-mono-tech text-[9px] font-bold text-[#3b1502]/85">PEAK</span>
           <span
             ref={peakRef}
-            className="inline-block w-2 h-2 rounded-full bg-[#361105] transition-colors duration-75"
+            className="inline-block w-2 h-2 rounded-full bg-[#4a1806] border border-[#2a0e02]/60 transition-colors duration-75"
           />
         </div>
 
@@ -102,38 +98,38 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
           <path
             d={innerGuideArcPath}
             fill="none"
-            stroke="#362107"
+            stroke="#3a2005"
             strokeWidth="0.9"
-            strokeOpacity="0.45"
+            strokeOpacity="0.4"
           />
 
-          {/* Main Concentric Scale Arcs (-20 to 0 dB black, 0 to +3 dB red) */}
+          {/* Main Concentric Scale Arcs (-20 to 0 dB black, 0 to +3 dB crimson red) */}
           <path
             d={normalArcPath}
             fill="none"
-            stroke="#1e1204"
+            stroke="#1b1004"
             strokeWidth="2.4"
             strokeLinecap="butt"
           />
           <path
             d={overloadArcPath}
             fill="none"
-            stroke="#b91c1c"
-            strokeWidth="3"
+            stroke="#c81e1e"
+            strokeWidth="3.2"
             strokeLinecap="butt"
           />
           <path
             d={overloadOuterArcPath}
             fill="none"
-            stroke="#b91c1c"
+            stroke="#c81e1e"
             strokeWidth="1.6"
             strokeLinecap="butt"
-            strokeOpacity="0.85"
+            strokeOpacity="0.9"
           />
 
           {/* Fine Minor Sub-Ticks */}
           {MINOR_TICK_ANGLES.map((angle) => {
-            const p1 = polarPoint(CX, CY, ARC_R - 4.5, angle);
+            const p1 = polarPoint(CX, CY, ARC_R - 5, angle);
             const p2 = polarPoint(CX, CY, ARC_R + 1.5, angle);
             const isRed = angle > ZERO_ANGLE;
             return (
@@ -143,16 +139,16 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
                 y1={p1.y}
                 x2={p2.x}
                 y2={p2.y}
-                stroke={isRed ? '#991b1b' : '#2a1906'}
+                stroke={isRed ? '#b91c1c' : '#241404'}
                 strokeWidth="1.1"
-                strokeOpacity="0.75"
+                strokeOpacity="0.8"
               />
             );
           })}
 
           {/* Major Scale Ticks & dB Labels */}
           {MAJOR_TICKS.map((t) => {
-            const p1 = polarPoint(CX, CY, ARC_R - 8, t.angle);
+            const p1 = polarPoint(CX, CY, ARC_R - 8.5, t.angle);
             const p2 = polarPoint(CX, CY, ARC_R + 3.5, t.angle);
             const pt = polarPoint(CX, CY, ARC_R - 19, t.angle);
 
@@ -163,7 +159,7 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
                   y1={p1.y}
                   x2={p2.x}
                   y2={p2.y}
-                  stroke={t.red ? '#991b1b' : '#1b1004'}
+                  stroke={t.red ? '#b91c1c' : '#180e03'}
                   strokeWidth={t.label === '0' ? '2.4' : '1.6'}
                 />
                 <text
@@ -171,7 +167,7 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
                   y={pt.y}
                   textAnchor="middle"
                   dominantBaseline="middle"
-                  fill={t.red ? '#8b1111' : '#231404'}
+                  fill={t.red ? '#a31111' : '#1f1103'}
                   fontSize="9"
                   fontWeight="700"
                   fontFamily="JetBrains Mono, monospace"
@@ -182,19 +178,32 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
             );
           })}
 
-          {/* Center VU dB Mark */}
+          {/* Clean L / R Corner Badges matching vintage analog needles */}
           <text
-            x={CX}
+            x="40"
             y="84"
             textAnchor="middle"
-            fill="#362007"
-            fillOpacity="0.8"
-            fontSize="9.5"
+            fill="#291604"
+            fontSize="11"
             fontWeight="700"
-            fontFamily="Chakra Petch, sans-serif"
-            letterSpacing="1.8"
+            fontFamily="Plus Jakarta Sans, sans-serif"
           >
-            VU · dB
+            {channel === 'L' ? 'L' : 'R'}
+          </text>
+
+          {/* Center dB Mark */}
+          <text
+            x={CX}
+            y="86"
+            textAnchor="middle"
+            fill="#2c1905"
+            fillOpacity="0.85"
+            fontSize="11"
+            fontWeight="700"
+            fontFamily="Plus Jakarta Sans, sans-serif"
+            letterSpacing="0.8"
+          >
+            dB
           </text>
 
           {/* Moving Coil Needle */}
@@ -207,7 +216,7 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
               y1={CY}
               x2={CX + 1.5}
               y2={CY - ARC_R - 4}
-              stroke="rgba(0,0,0,0.28)"
+              stroke="rgba(0,0,0,0.26)"
               strokeWidth="2.4"
               strokeLinecap="round"
             />
@@ -225,22 +234,22 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
               y1={CY - ARC_R + 8}
               x2={CX}
               y2={CY - ARC_R - 6}
-              stroke="#991b1b"
+              stroke="#b91c1c"
               strokeWidth="2.1"
               strokeLinecap="round"
             />
           </g>
 
           {/* Bottom Pivot Housing Cap */}
-          <circle cx={CX} cy={CY - 4} r="14" fill="#181a1f" stroke="#3b404b" strokeWidth="1.5" />
-          <circle cx={CX} cy={CY - 4} r="5.5" fill="#0b0c0f" />
+          <circle cx={CX} cy={CY - 4} r="13" fill="#181a1f" stroke="#3b404b" strokeWidth="1.5" />
+          <circle cx={CX} cy={CY - 4} r="5" fill="#0b0c0f" />
         </svg>
 
-        {/* Glass reflection glaze */}
+        {/* Subtle curved glass highlight */}
         <div
           className="pointer-events-none absolute inset-0"
           style={{
-            background: 'linear-gradient(155deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.03) 34%, transparent 45%)',
+            background: 'linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0.04) 30%, transparent 45%)',
           }}
         />
       </div>

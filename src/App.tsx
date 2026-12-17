@@ -963,19 +963,19 @@ export default function App() {
   };
 
   return (
-    <main className="silver-aluminum-frame relative w-screen h-[100dvh] overflow-hidden p-[14px] sm:p-[18px] border border-[#e6ebf2] flex items-center justify-center">
-      {/* Machined Stainless Hex/Slot Corner Screws on Brushed Silver Bezel */}
-      <span aria-hidden="true" className="silver-screw pointer-events-none absolute top-[4px] left-[4px] sm:top-[5px] sm:left-[5px] w-2.5 h-2.5 rounded-full flex items-center justify-center">
-        <span className="w-1.5 h-[1px] bg-[#454d59] rotate-45" />
+    <main className="silver-aluminum-frame relative w-screen h-[100dvh] overflow-hidden p-[15px] sm:p-[20px] border border-[#dce2ea] flex items-center justify-center">
+      {/* Machined Stainless Slotted Corner Screws on Brushed Silver Bezel */}
+      <span aria-hidden="true" className="silver-screw pointer-events-none absolute top-[4px] left-[4px] sm:top-[5px] sm:left-[5px] w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full flex items-center justify-center">
+        <span className="w-2 h-[1.5px] bg-[#3f4754] rotate-45" />
       </span>
-      <span aria-hidden="true" className="silver-screw pointer-events-none absolute top-[4px] right-[4px] sm:top-[5px] sm:right-[5px] w-2.5 h-2.5 rounded-full flex items-center justify-center">
-        <span className="w-1.5 h-[1px] bg-[#454d59] -rotate-45" />
+      <span aria-hidden="true" className="silver-screw pointer-events-none absolute top-[4px] right-[4px] sm:top-[5px] sm:right-[5px] w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full flex items-center justify-center">
+        <span className="w-2 h-[1.5px] bg-[#3f4754] -rotate-45" />
       </span>
-      <span aria-hidden="true" className="silver-screw pointer-events-none absolute bottom-[4px] left-[4px] sm:bottom-[5px] sm:left-[5px] w-2.5 h-2.5 rounded-full flex items-center justify-center">
-        <span className="w-1.5 h-[1px] bg-[#454d59] -rotate-12" />
+      <span aria-hidden="true" className="silver-screw pointer-events-none absolute bottom-[4px] left-[4px] sm:bottom-[5px] sm:left-[5px] w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full flex items-center justify-center">
+        <span className="w-2 h-[1.5px] bg-[#3f4754] -rotate-12" />
       </span>
-      <span aria-hidden="true" className="silver-screw pointer-events-none absolute bottom-[4px] right-[4px] sm:bottom-[5px] sm:right-[5px] w-2.5 h-2.5 rounded-full flex items-center justify-center">
-        <span className="w-1.5 h-[1px] bg-[#454d59] rotate-12" />
+      <span aria-hidden="true" className="silver-screw pointer-events-none absolute bottom-[4px] right-[4px] sm:bottom-[5px] sm:right-[5px] w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full flex items-center justify-center">
+        <span className="w-2 h-[1.5px] bg-[#3f4754] rotate-12" />
       </span>
 
       {/* Recessed Beech Wood Faceplate Well inside the Silver Aluminum Frame */}
