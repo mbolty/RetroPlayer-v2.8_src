@@ -6,3 +6,11 @@ coverage/
 *.log
 .env*
 !.env.example
+.gradle/
+.idea/
+*.iml
+local.properties
+*.apk
+*.aab
+.aistudio/
+public/assets/aistudio/
