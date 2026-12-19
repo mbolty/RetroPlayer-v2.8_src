@@ -8,7 +8,7 @@ interface AmberVuMeterProps {
 
 interface SingleMeterProps {
   channel: 'L' | 'R';
-  needleRef: React.RefObject<SVGGElement | null>;
+  needleRef: React.RefObject<SVGSVGElement | null>;
   peakRef: React.RefObject<HTMLSpanElement | null>;
   nightBrightness: number;
 }
@@ -80,14 +80,14 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
         />
 
         {/* Minimal corner peak LED */}
-        <div className="pointer-events-none absolute top-1.5 right-2 z-10 flex items-center gap-1">
+        <div className="pointer-events-none absolute top-1.5 right-2 z-20 flex items-center gap-1">
           <span
             ref={peakRef}
-            className="inline-block w-2 h-2 rounded-full bg-[#4a1806] border border-[#2a0e02]/60 transition-colors duration-75"
+            className="inline-block w-2 h-2 rounded-full bg-[#361105] border border-[#2a0e02]/60"
           />
         </div>
 
-        {/* Full-container concentric SVG VU Gauge */}
+        {/* Static Dial Scale Layer (never repainted during needle motion) */}
         <svg
           viewBox="24 6 192 114"
           preserveAspectRatio="xMidYMid meet"
@@ -206,11 +206,17 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
             dB
           </text>
 
-          {/* Moving Coil Needle */}
-          <g
-            ref={needleRef}
-            transform={`rotate(${START_ANGLE} ${CX} ${CY})`}
-          >
+        </svg>
+
+        {/* Isolated GPU-composited Moving Coil Needle Overlay */}
+        <svg
+          ref={needleRef}
+          viewBox="24 6 192 114"
+          preserveAspectRatio="xMidYMid meet"
+          className="pointer-events-none absolute inset-0 w-full h-full block"
+          style={{ willChange: 'transform' }}
+        >
+          <g data-needle="1" transform={`rotate(${START_ANGLE} ${CX} ${CY})`}>
             <line
               x1={CX + 1.5}
               y1={CY}
@@ -258,34 +264,44 @@ const SingleVuDial: React.FC<SingleMeterProps> = ({ channel, needleRef, peakRef,
 };
 
 export const AmberVuMeter: React.FC<AmberVuMeterProps> = ({ isPlaying, nightBrightness }) => {
-  const needleLRef = useRef<SVGGElement>(null);
-  const needleRRef = useRef<SVGGElement>(null);
+  const needleLRef = useRef<SVGSVGElement>(null);
+  const needleRRef = useRef<SVGSVGElement>(null);
   const peakLRef = useRef<HTMLSpanElement>(null);
   const peakRRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     let rafId = 0;
     let active = true;
+    const gL = needleLRef.current?.querySelector('g[data-needle="1"]') as SVGGElement | null;
+    const gR = needleRRef.current?.querySelector('g[data-needle="1"]') as SVGGElement | null;
+    let lastAngleL = -999;
+    let lastAngleR = -999;
+    let lastPeakL: boolean | null = null;
+    let lastPeakR: boolean | null = null;
 
     const updateNeedles = () => {
       if (!active) return;
       const { leftNorm, rightNorm, leftPeak, rightPeak } = retroAudioEngine.getStereoVuLevels();
 
       const span = END_ANGLE - START_ANGLE;
-      const angleL = START_ANGLE + Math.min(1.06, leftNorm) * (span / 1.06);
-      const angleR = START_ANGLE + Math.min(1.06, rightNorm) * (span / 1.06);
+      const angleL = START_ANGLE + Math.max(0, Math.min(1, leftNorm)) * span;
+      const angleR = START_ANGLE + Math.max(0, Math.min(1, rightNorm)) * span;
 
-      if (needleLRef.current) {
-        needleLRef.current.setAttribute('transform', `rotate(${angleL.toFixed(2)} ${CX} ${CY})`);
+      if (gL && Math.abs(angleL - lastAngleL) > 0.04) {
+        lastAngleL = angleL;
+        gL.setAttribute('transform', `rotate(${angleL.toFixed(2)} ${CX} ${CY})`);
       }
-      if (needleRRef.current) {
-        needleRRef.current.setAttribute('transform', `rotate(${angleR.toFixed(2)} ${CX} ${CY})`);
+      if (gR && Math.abs(angleR - lastAngleR) > 0.04) {
+        lastAngleR = angleR;
+        gR.setAttribute('transform', `rotate(${angleR.toFixed(2)} ${CX} ${CY})`);
       }
-      if (peakLRef.current) {
+      if (peakLRef.current && leftPeak !== lastPeakL) {
+        lastPeakL = leftPeak;
         peakLRef.current.style.backgroundColor = leftPeak ? '#ef4444' : '#361105';
         peakLRef.current.style.boxShadow = leftPeak ? '0 0 8px #ef4444' : 'none';
       }
-      if (peakRRef.current) {
+      if (peakRRef.current && rightPeak !== lastPeakR) {
+        lastPeakR = rightPeak;
         peakRRef.current.style.backgroundColor = rightPeak ? '#ef4444' : '#361105';
         peakRRef.current.style.boxShadow = rightPeak ? '0 0 8px #ef4444' : 'none';
       }

@@ -32,12 +32,19 @@ export class RetroAudioEngine {
   private masterGain: GainNode | null = null;
   private analyserL: AnalyserNode | null = null;
   private analyserR: AnalyserNode | null = null;
-  private timeDataL = new Float32Array(512);
-  private timeDataR = new Float32Array(512);
+  private timeDataL = new Float32Array(2048);
+  private timeDataR = new Float32Array(2048);
 
   private needleL = 0;
   private needleR = 0;
+  private smoothTargetL = 0;
+  private smoothTargetR = 0;
+  private peakHoldUntilL = 0;
+  private peakHoldUntilR = 0;
+  private vuHistory: Array<{ time: number; left: number; right: number }> = [];
   private lastVuSampleTime = 0;
+  private retryDecodePromise: Promise<boolean> | null = null;
+  private retryDecodeSourceKey: string | null = null;
 
   private isGraphReady = false;
   private currentEq: number[] = [0, 0, 0, 0, 0, 0, 0];
@@ -279,13 +286,13 @@ export class RetroAudioEngine {
     this.hissSrc.connect(hissFilter).connect(this.hissGain);
     this.hissSrc.start();
 
-    // Master Gain & Pre-Fader Stereo VU Analysers (512 samples)
+    // Master Gain & Pre-Fader Stereo VU Analysers (2048 samples = ~42ms window for stable bass RMS)
     this.masterGain = this.ctx.createGain();
     const vuSplitter = this.ctx.createChannelSplitter(2);
     this.analyserL = this.ctx.createAnalyser();
     this.analyserR = this.ctx.createAnalyser();
-    this.analyserL.fftSize = 512;
-    this.analyserR.fftSize = 512;
+    this.analyserL.fftSize = 2048;
+    this.analyserR.fftSize = 2048;
 
     // Connect chain: source -> EQ filters
     let node: AudioNode = this.sourceNode;
@@ -395,6 +402,11 @@ export class RetroAudioEngine {
     this.isGraphReady = false;
     this.needleL = 0;
     this.needleR = 0;
+    this.smoothTargetL = 0;
+    this.smoothTargetR = 0;
+    this.peakHoldUntilL = 0;
+    this.peakHoldUntilR = 0;
+    this.vuHistory = [];
 
     if (oldCtx && oldCtx.state !== 'closed') {
       try {
@@ -422,31 +434,57 @@ export class RetroAudioEngine {
 
   public async retryWithNativeDecode(): Promise<boolean> {
     const currentSrc = this.audioEl.src;
-    if (!currentSrc || !currentSrc.includes('/local-audio?') || currentSrc.includes('decode=wav')) {
+    if (!currentSrc || !currentSrc.includes('/local-audio?')) {
       return false;
     }
-    const savedPending = this.pendingInitialSeek;
-    this.ensureGraph();
-    if (this.ctx && this.ctx.state === 'suspended') {
-      await this.ctx.resume().catch(() => {});
+
+    const baseKey = currentSrc.replace(/&decode=wav\b/g, '');
+    if (this.retryDecodePromise && this.retryDecodeSourceKey === baseKey) {
+      return this.retryDecodePromise;
     }
-    this.audioEl.src = `${currentSrc}&decode=wav`;
-    if (savedPending !== null && savedPending > 0.25) {
-      this.attachPendingSeekHandlers(savedPending);
+
+    if (currentSrc.includes('decode=wav')) {
+      return !this.audioEl.error && !this.audioEl.paused;
     }
+
+    const runRetry = (async () => {
+      const savedPending = this.pendingInitialSeek;
+      this.ensureGraph();
+      if (this.ctx && this.ctx.state === 'suspended') {
+        await this.ctx.resume().catch(() => {});
+      }
+      this.audioEl.src = `${currentSrc}&decode=wav`;
+      if (savedPending !== null && savedPending > 0.25) {
+        this.attachPendingSeekHandlers(savedPending);
+      }
+      try {
+        await this.audioEl.play();
+        const ok = !this.audioEl.error;
+        this.syncHissState();
+        return ok;
+      } catch {
+        this.syncHissState();
+        return false;
+      }
+    })();
+
+    this.retryDecodeSourceKey = baseKey;
+    this.retryDecodePromise = runRetry;
     try {
-      await this.audioEl.play();
-      const ok = !this.audioEl.error;
-      this.syncHissState();
-      return ok;
-    } catch {
-      this.syncHissState();
-      return false;
+      return await runRetry;
+    } finally {
+      if (this.retryDecodePromise === runRetry) {
+        this.retryDecodePromise = null;
+        this.retryDecodeSourceKey = null;
+      }
     }
   }
 
   public async loadAndPlay(track: Track, autoPlay: boolean, startAtSeconds = 0): Promise<boolean> {
     this.clearTimers();
+    this.retryDecodePromise = null;
+    this.retryDecodeSourceKey = null;
+    this.vuHistory = [];
     this.activeTrack = track;
     this.resumeTrackAfterWake = null;
     this.ensureGraph();
@@ -646,6 +684,20 @@ export class RetroAudioEngine {
     }
   }
 
+  private mapVuDbToDialNorm(vuDb: number): number {
+    // Matches the exact physical tick positions on AmberVuMeter:
+    // -20 dB => 0.00, -10 => 0.15, -7 => 0.27, -5 => 0.39, -3 => 0.515, 0 => 0.64, +3 => 1.00
+    if (vuDb <= -22) return 0;
+    if (vuDb <= -20) return ((vuDb + 22) / 2) * 0.02;
+    if (vuDb <= -10) return 0.02 + ((vuDb + 20) / 10) * 0.13;
+    if (vuDb <= -7) return 0.15 + ((vuDb + 10) / 3) * 0.12;
+    if (vuDb <= -5) return 0.27 + ((vuDb + 7) / 2) * 0.12;
+    if (vuDb <= -3) return 0.39 + ((vuDb + 5) / 2) * 0.125;
+    if (vuDb <= 0) return 0.515 + ((vuDb + 3) / 3) * 0.125;
+    if (vuDb <= 3) return 0.64 + (vuDb / 3) * 0.36;
+    return 1.0;
+  }
+
   public getStereoVuLevels(): StereoVuLevels {
     const now = typeof performance !== 'undefined' ? performance.now() : Date.now();
     const dt =
@@ -655,9 +707,12 @@ export class RetroAudioEngine {
     this.lastVuSampleTime = now;
 
     if (!this.analyserL || !this.analyserR || this.audioEl.paused || this.isMuted || this.currentVolume <= 0.01) {
-      const decayFactor = Math.exp(-11.5 * dt);
-      this.needleL *= decayFactor;
-      this.needleR *= decayFactor;
+      this.vuHistory = [];
+      const decayFactor = Math.exp(-9.5 * dt);
+      this.smoothTargetL *= decayFactor;
+      this.smoothTargetR *= decayFactor;
+      this.needleL += (this.smoothTargetL - this.needleL) * (1 - Math.exp(-10 * dt));
+      this.needleR += (this.smoothTargetR - this.needleR) * (1 - Math.exp(-10 * dt));
       if (this.needleL < 0.002) this.needleL = 0;
       if (this.needleR < 0.002) this.needleR = 0;
       return {
@@ -689,25 +744,58 @@ export class RetroAudioEngine {
     const rmsL = Math.sqrt(sumL / this.timeDataL.length);
     const rmsR = Math.sqrt(sumR / this.timeDataR.length);
 
-    const driveL = rmsL * 0.65 + peakL * 0.35;
-    const driveR = rmsR * 0.65 + peakR * 0.35;
+    // Weighted RMS envelope so true loudness drives the meter without pinning on micro-transients
+    const driveL = rmsL * 0.88 + peakL * 0.12;
+    const driveR = rmsR * 0.88 + peakR * 0.12;
 
-    const targetL = Math.min(1.10, Math.pow(driveL * 2.95, 0.62));
-    const targetR = Math.min(1.10, Math.pow(driveR * 2.95, 0.62));
+    // Gentle volume scaling so turning down cabin volume drops needles cleanly out of the peak zone
+    const volScale = 0.22 + 0.78 * Math.pow(this.currentVolume, 0.75);
+    const levelL = driveL * volScale;
+    const levelR = driveR * volScale;
 
-    const rateL = targetL > this.needleL ? 26 : 10.5;
-    const rateR = targetR > this.needleR ? 26 : 10.5;
-    const alphaL = 1 - Math.exp(-rateL * dt);
-    const alphaR = 1 - Math.exp(-rateR * dt);
+    // 0 VU calibrated around -11.5 dBFS RMS for modern mastered music
+    const vuDbL = 20 * Math.log10(Math.max(1e-5, levelL)) + 11.5;
+    const vuDbR = 20 * Math.log10(Math.max(1e-5, levelR)) + 11.5;
 
-    this.needleL += (targetL - this.needleL) * alphaL;
-    this.needleR += (targetR - this.needleR) * alphaR;
+    const rawNormL = this.mapVuDbToDialNorm(vuDbL);
+    const rawNormR = this.mapVuDbToDialNorm(vuDbR);
+
+    // Compensate Android/WebView audio output ring-buffer delay so needles move in sync with speakers
+    this.vuHistory.push({ time: now, left: rawNormL, right: rawNormR });
+    const rawOutLatencySec =
+      this.ctx && 'outputLatency' in this.ctx && typeof (this.ctx as AudioContext & { outputLatency?: number }).outputLatency === 'number'
+        ? (this.ctx as AudioContext & { outputLatency?: number }).outputLatency!
+        : 0;
+    const delayMs =
+      rawOutLatencySec > 0.02
+        ? Math.min(180, Math.max(40, rawOutLatencySec * 1000))
+        : 90;
+    const targetSampleTime = now - delayMs;
+    while (this.vuHistory.length > 2 && this.vuHistory[1].time <= targetSampleTime) {
+      this.vuHistory.shift();
+    }
+    const delayedSample = this.vuHistory[0] ?? { left: rawNormL, right: rawNormR };
+
+    // 2nd-order critically damped IEC-60268 analog moving-coil ballistics (zero sudden jerks)
+    const riseRate = 11.5;
+    const fallRate = 6.2;
+    const a1L = 1 - Math.exp(-(delayedSample.left > this.smoothTargetL ? riseRate : fallRate) * dt);
+    const a1R = 1 - Math.exp(-(delayedSample.right > this.smoothTargetR ? riseRate : fallRate) * dt);
+    this.smoothTargetL += (delayedSample.left - this.smoothTargetL) * a1L;
+    this.smoothTargetR += (delayedSample.right - this.smoothTargetR) * a1R;
+
+    const coilFollow = 1 - Math.exp(-15.5 * dt);
+    this.needleL += (this.smoothTargetL - this.needleL) * coilFollow;
+    this.needleR += (this.smoothTargetR - this.needleR) * coilFollow;
+
+    if (this.needleL >= 0.72) this.peakHoldUntilL = now + 140;
+    if (this.needleR >= 0.72) this.peakHoldUntilR = now + 140;
 
     return {
       leftNorm: this.needleL,
       rightNorm: this.needleR,
-      leftPeak: this.needleL > 0.85,
-      rightPeak: this.needleR > 0.85,
+      leftPeak: now < this.peakHoldUntilL,
+      rightPeak: now < this.peakHoldUntilR,
     };
   }
 

@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp"
+    android:paddingStart="8dp"
+    android:paddingEnd="8dp"
+    android:minHeight="48dp"
+    android:background="@drawable/bg_list_item_retro">
+    <ImageView
+        android:id="@+id/itemIcon"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/ic_folder" />
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+        <TextView
+            android:id="@+id/itemName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="TRACK.MP3"
+            android:textColor="@color/text_bright"
+            android:textSize="14sp"
+            android:letterSpacing="0.04"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:fontFamily="@string/font_mono" />
+        <TextView
+            android:id="@+id/itemMeta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp"
+            android:text="3.4 MB"
+            android:textColor="@color/chrome_mid"
+            android:textSize="10sp"
+            android:letterSpacing="0.1"
+            android:fontFamily="@string/font_mono" />
+    </LinearLayout>
+    <TextView
+        android:id="@+id/itemBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:text=""
+        android:textColor="@color/cyan_dim"
+        android:textSize="11sp"
+        android:fontFamily="@string/font_mono" />
+    <View
+        android:id="@+id/itemPlayingIndicator"
+        android:layout_width="6dp"
+        android:layout_height="20dp"
+        android:layout_marginStart="10dp"
+        android:background="@color/cyan_bright"
+        android:visibility="gone" />
+</LinearLayout>

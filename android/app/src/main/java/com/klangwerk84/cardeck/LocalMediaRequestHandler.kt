@@ -63,8 +63,10 @@ class LocalMediaRequestHandler(private val context: Context) {
             return emptyResponse(400, "Bad Request", "text/plain")
         }
 
-        val decodeWav = url.getQueryParameter("decode") == "wav"
+        val decodeWavParam = url.getQueryParameter("decode") == "wav"
         val origUri = Uri.parse(uriParam)
+        val forceTranscode = !decodeWavParam && shouldForceNativeTranscode(origUri)
+        val decodeWav = decodeWavParam || forceTranscode
         val mediaUri: Uri
         val mime: String
         if (decodeWav) {
@@ -222,9 +224,32 @@ class LocalMediaRequestHandler(private val context: Context) {
         }
     }
 
+    private fun shouldForceNativeTranscode(uri: Uri): Boolean {
+        val seg = (uri.lastPathSegment ?: uri.toString()).lowercase(Locale.US)
+        val ext = seg.substringAfterLast('.', "").substringBefore('?').trim()
+        if (ext != "opus") return false
+        return try {
+            val head = ByteArray(16)
+            val stream = openStream(uri, 0L) ?: return false
+            stream.use {
+                val n = it.read(head)
+                if (n >= 4) {
+                    // ID3v2-wrapped Opus or Apple CAF Opus cannot be demuxed directly by WebView
+                    val isId3 = head[0] == 'I'.code.toByte() && head[1] == 'D'.code.toByte() && head[2] == '3'.code.toByte()
+                    val isCaf = head[0] == 'c'.code.toByte() && head[1] == 'a'.code.toByte() &&
+                        head[2] == 'f'.code.toByte() && head[3] == 'f'.code.toByte()
+                    return isId3 || isCaf
+                }
+            }
+            false
+        } catch (_: Exception) {
+            false
+        }
+    }
+
     private fun sniffOpusMime(uri: Uri): String {
         try {
-            val head = ByteArray(16)
+            val head = ByteArray(32)
             val stream = openStream(uri, 0L) ?: return "audio/ogg; codecs=\"opus\""
             stream.use {
                 val n = it.read(head)
@@ -240,6 +265,12 @@ class LocalMediaRequestHandler(private val context: Context) {
                         head[2] == 'g'.code.toByte() && head[3] == 'S'.code.toByte()
                     ) {
                         return "audio/ogg; codecs=\"opus\""
+                    }
+                    // ISO BMFF / MP4 Opus (ftyp box at offset 4)
+                    if (n >= 8 && head[4] == 'f'.code.toByte() && head[5] == 't'.code.toByte() &&
+                        head[6] == 'y'.code.toByte() && head[7] == 'p'.code.toByte()
+                    ) {
+                        return "audio/mp4"
                     }
                 }
             }
@@ -279,6 +310,9 @@ class LocalMediaRequestHandler(private val context: Context) {
             null
         }
         if (!resolverMime.isNullOrBlank() && resolverMime != "application/octet-stream") {
+            if (resolverMime.equals("audio/opus", ignoreCase = true)) {
+                return sniffOpusMime(uri)
+            }
             return resolverMime
         }
         return "audio/mpeg"

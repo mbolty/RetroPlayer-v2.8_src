@@ -275,7 +275,7 @@ export const EqualizerAndFxView: React.FC<EqualizerAndFxViewProps> = ({
             </button>
           </div>
 
-          {/* Adjustable Night Illumination Control */}
+          {/* Adjustable Night Illumination Control (Slider Only) */}
           <div className="bg-[#0b0d10] border border-[#2a2418] rounded-md p-3 space-y-2.5">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -299,27 +299,6 @@ export const EqualizerAndFxView: React.FC<EqualizerAndFxViewProps> = ({
               aria-label="Intensidad de iluminación nocturna ámbar"
               className="retro-slider w-full"
             />
-
-            <div className="grid grid-cols-3 gap-2">
-              {[
-                { label: 'NOCHE', value: 0.28 },
-                { label: 'CRUCERO', value: 0.62 },
-                { label: 'DÍA 100%', value: 1.0 },
-              ].map((preset) => (
-                <button
-                  key={preset.label}
-                  type="button"
-                  onClick={() => onChangeNightBrightness(preset.value)}
-                  className={`min-h-[40px] rounded font-display text-[11px] font-bold tracking-wider cursor-pointer ${
-                    Math.abs(nightBrightness - preset.value) < 0.08
-                      ? 'deck-key deck-key-active text-[#181c24]'
-                      : 'deck-key text-[#1f2632]'
-                  }`}
-                >
-                  {preset.label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
       </div>

@@ -79,57 +79,57 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
 
   return (
     <div className="flex flex-col md:grid md:grid-cols-12 gap-3 sm:gap-4 h-full w-full p-2.5 sm:p-4 overflow-y-auto md:overflow-hidden deck-scroll">
-      {/* LEFT STAGE: Unified Dark Hardware Housing with OLED Album/VFD Display + Brushed Aluminum Scrubber Plate */}
-      <div className="md:col-span-6 flex flex-col gap-2.5 bg-[#0c0e12] border-2 border-[#231206] rounded-lg p-2 sm:p-2.5 min-h-0 shadow-[inset_0_2px_10px_rgba(0,0,0,0.9),0_2px_6px_rgba(0,0,0,0.55)]">
-        {/* TOP BAY: Black VFD / Album Display Window */}
-        <div className="flex-1 min-h-0 bg-[#050608] border border-[#1f242e] rounded-md p-3 sm:p-4 flex flex-row items-center gap-3.5 sm:gap-4 shadow-[inset_0_4px_16px_rgba(0,0,0,0.95)]">
-          {/* Album Cover Artwork */}
-          <div className="relative w-24 h-24 sm:w-32 sm:h-32 lg:w-40 lg:h-40 aspect-square shrink-0 rounded border border-[#2c313c] bg-[#14171e] overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.85)]">
-            {!imgError ? (
-              <img
-                src={currentTrack.coverUrl}
-                alt={`Carátula de ${currentTrack.title}`}
-                referrerPolicy="no-referrer"
-                onError={() => setImgError(true)}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#231b0e] via-[#13161c] to-[#0a0b0e] p-2.5 text-center">
-                <Disc3 className="w-10 h-10 text-amber-400/80 mb-1.5" />
-                <span className="font-display text-xs text-amber-200/90 line-clamp-2">
-                  {currentTrack.title}
-                </span>
+      {/* LEFT STAGE: Unified Dark Hardware Display Housing + Compact Brushed Aluminum Scrubber Plate Aligned with Bottom Deck Keys */}
+      <div className="md:col-span-6 flex flex-col justify-between gap-2 sm:gap-2.5 min-h-0">
+        {/* TOP HOUSING: Black VFD / Album Display Window */}
+        <div className="flex-1 min-h-0 flex flex-col bg-[#0c0e12] border-2 border-[#231206] rounded-lg p-2 sm:p-2.5 shadow-[inset_0_2px_10px_rgba(0,0,0,0.9),0_2px_6px_rgba(0,0,0,0.55)]">
+          <div className="flex-1 min-h-0 bg-[#050608] border border-[#1f242e] rounded-md p-3 sm:p-4 flex flex-col justify-between gap-2.5 sm:gap-3 shadow-[inset_0_4px_16px_rgba(0,0,0,0.95)]">
+            {/* Upper Row: Cover Art + VFD Digital Clock (No Countdown) */}
+            <div className="flex flex-row items-center gap-3.5 sm:gap-4 flex-1 min-h-0">
+              {/* Album Cover Artwork (~3% larger) */}
+              <div className="relative w-[100px] h-[100px] sm:w-[134px] sm:h-[134px] lg:w-[166px] lg:h-[166px] aspect-square shrink-0 rounded border border-[#2c313c] bg-[#14171e] overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.85)]">
+                {!imgError ? (
+                  <img
+                    src={currentTrack.coverUrl}
+                    alt={`Carátula de ${currentTrack.title}`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setImgError(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#231b0e] via-[#13161c] to-[#0a0b0e] p-2.5 text-center">
+                    <Disc3 className="w-10 h-10 text-amber-400/80 mb-1.5" />
+                    <span className="font-display text-xs text-amber-200/90 line-clamp-2">
+                      {currentTrack.title}
+                    </span>
+                  </div>
+                )}
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background: 'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 45%)',
+                  }}
+                />
               </div>
-            )}
-            <div
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background: 'linear-gradient(135deg, rgba(255,255,255,0.12) 0%, transparent 45%)',
-              }}
-            />
-          </div>
 
-          {/* Right Side VFD Digital Clock & Track Info */}
-          <div className="flex flex-col justify-between min-w-0 flex-1 h-full py-0.5">
-            <div className="flex items-baseline justify-between gap-2 text-[11px] font-mono-tech uppercase tracking-widest text-amber-400/85">
-              <span className="truncate">{currentTrack.tapeType}</span>
-              <span className="shrink-0">-{formatTime(Math.max(0, effectiveDuration - currentTime))}</span>
+              {/* Right Side VFD Tape Type & Large Glowing Amber Time Readout */}
+              <div className="flex flex-col justify-center min-w-0 flex-1 gap-1.5">
+                <div className="text-[11px] font-mono-tech uppercase tracking-widest text-amber-400/85 truncate">
+                  {currentTrack.tapeType}
+                </div>
+                <div className="font-mono-tech text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wider amber-glow-text leading-none">
+                  {formatTime(currentTime)}
+                </div>
+              </div>
             </div>
 
-            {/* Large Glowing Amber VFD Time Readout */}
-            <div className="my-1">
-              <div className="font-mono-tech text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wider amber-glow-text leading-none">
-                {formatTime(currentTime)}
-              </div>
-            </div>
-
-            {/* Track Title, Artist & Format */}
-            <div className="min-w-0">
-              <h1 className="font-display text-lg sm:text-xl lg:text-2xl font-bold tracking-wide text-[#f7f1e3] truncate">
+            {/* Bottom Row Inside Display: Track Info Left-Aligned Directly Below Cover Art */}
+            <div className="w-full min-w-0 text-left shrink-0">
+              <h1 className="font-display text-lg sm:text-xl lg:text-2xl font-bold tracking-wide text-[#f7f1e3] truncate text-left">
                 {currentTrack.title}
               </h1>
 
-              <div className="flex items-center justify-between gap-2 mt-1">
+              <div className="flex items-center justify-start gap-2 mt-0.5 text-left">
                 <p className="text-xs sm:text-sm text-amber-200/80 truncate">
                   {currentTrack.artist} · {currentTrack.album}
                 </p>
@@ -139,7 +139,7 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
               </div>
 
               {playbackError && (
-                <p className="text-xs text-red-400 font-medium mt-1 leading-snug">
+                <p className="text-xs text-red-400 font-medium mt-1 leading-snug text-left">
                   {playbackError}
                 </p>
               )}
@@ -147,25 +147,25 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
           </div>
         </div>
 
-        {/* BOTTOM BAY: Brushed Aluminum Scrubber Control Faceplate */}
-        <div className="scrubber-aluminum-plate shrink-0 rounded-md border border-[#626c7a] px-3.5 sm:px-5 py-3 sm:py-4 flex flex-col justify-center gap-2.5">
-          <div className="flex items-center justify-between gap-2">
+        {/* BOTTOM MODULE: Lower-Profile Brushed Aluminum Scrubber Plate Aligned with Bottom Buttons */}
+        <div className="scrubber-aluminum-plate shrink-0 rounded-md border border-[#626c7a] px-3 sm:px-4 py-1 sm:py-1.5 min-h-[50px] flex flex-col justify-center gap-0.5">
+          <div className="flex items-center justify-between gap-2 leading-none">
             <span className="font-mono-tech text-[11px] font-bold text-[#343c48]">
               {formatTime(currentTime)}
             </span>
-            <span className="font-display text-xs sm:text-sm font-extrabold tracking-[0.2em] text-[#171c24] uppercase">
-              SCRUBBER
+            <span className="font-display text-[11px] sm:text-xs font-extrabold tracking-[0.2em] text-[#171c24] uppercase">
+              PROGRESO
             </span>
             <span className="font-mono-tech text-[11px] font-bold text-[#343c48]">
               {formatTime(effectiveDuration)}
             </span>
           </div>
 
-          <div className="relative flex items-center py-2.5">
+          <div className="relative flex items-center py-0.5">
             {/* Upper & Lower Engraved Scale Tick Marks on Aluminum Plate */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-3 top-0.5 h-2 opacity-75"
+              className="pointer-events-none absolute inset-x-3 top-0 h-1.5 opacity-75"
               style={{
                 backgroundImage:
                   'repeating-linear-gradient(90deg, #1b2029 0px, #1b2029 1.5px, transparent 1.5px, transparent 22px)',
@@ -173,7 +173,7 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-x-3 bottom-0.5 h-2 opacity-75"
+              className="pointer-events-none absolute inset-x-3 bottom-0 h-1.5 opacity-75"
               style={{
                 backgroundImage:
                   'repeating-linear-gradient(90deg, #1b2029 0px, #1b2029 1.5px, transparent 1.5px, transparent 22px)',
@@ -187,7 +187,7 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
               value={Math.min(currentTime, effectiveDuration || 100)}
               onChange={(e) => onSeek(Number(e.target.value))}
               aria-label="Posición de la cinta"
-              className="retro-slider-lg relative z-10 w-full h-10"
+              className="retro-slider-lg relative z-10 w-full h-7"
             />
           </div>
         </div>
@@ -391,7 +391,7 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('library')}
-            className="deck-key rounded-md min-h-[48px] px-3 flex items-center justify-center gap-2 text-[#1a1f28] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-400"
+            className="deck-key rounded-md min-h-[50px] sm:min-h-[52px] px-3 flex items-center justify-center gap-2 text-[#1a1f28] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-400"
           >
             <Library className="w-4 h-4 text-[#222834] shrink-0" />
             <span className="font-display text-sm font-bold tracking-wider">BIBLIOTECA</span>
@@ -400,7 +400,7 @@ export const MainPlayerView: React.FC<MainPlayerViewProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('eq')}
-            className="deck-key rounded-md min-h-[48px] px-3 flex items-center justify-center gap-2 text-[#1a1f28] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-400"
+            className="deck-key rounded-md min-h-[50px] sm:min-h-[52px] px-3 flex items-center justify-center gap-2 text-[#1a1f28] cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-amber-400"
           >
             <SlidersHorizontal className="w-4 h-4 text-[#222834] shrink-0" />
             <span className="font-display text-sm font-bold tracking-wider">EQ &amp; FX</span>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp" android:height="240dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="@color/bg_panel" android:pathData="M3,5 L21,5 L21,19 L3,19 Z" />
+    <path android:fillColor="@color/chrome_dark" android:pathData="M3,5 L21,5 L21,6 L3,6 Z M3,18 L21,18 L21,19 L3,19 Z" />
+    <path android:fillColor="@color/bg_black" android:strokeColor="@color/chrome_mid" android:strokeWidth="0.3"
+        android:pathData="M5,7 L10,7 L10,17 L5,17 Z M14,7 L19,7 L19,17 L14,17 Z" />
+    <path android:fillColor="@color/chrome_mid"
+        android:pathData="M7.5,12 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0 M16.5,12 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path android:fillColor="@color/bg_black"
+        android:pathData="M7.5,12 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0 M16.5,12 m-0.7,0 a0.7,0.7 0 1,0 1.4,0 a0.7,0.7 0 1,0 -1.4,0" />
+    <path android:fillColor="@color/chrome_dark" android:pathData="M5,15 L10,15 L10,16 L5,16 Z M14,15 L19,15 L19,16 L14,16 Z" />
+    <path android:fillColor="@color/lcd_amber_dim" android:pathData="M10,9 L14,9 L14,11 L10,11 Z" />
+    <path android:fillColor="@color/lcd_amber_bright" android:pathData="M10.5,9.5 L13.5,9.5 L13.5,10.5 L10.5,10.5 Z" />
+</vector>

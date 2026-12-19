@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="screen_padding">12dp</dimen>
+    <dimen name="panel_padding">10dp</dimen>
+    <dimen name="cover_size">240dp</dimen>
+    <dimen name="title_size">26sp</dimen>
+    <dimen name="artist_size">16sp</dimen>
+    <dimen name="time_size">22sp</dimen>
+</resources>

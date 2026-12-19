@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_screen_retro"
+    android:padding="@dimen/screen_padding">
+
+    <LinearLayout
+        android:id="@+id/eqHeader"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+        <Button
+            android:id="@+id/btnEqBack"
+            style="@style/Widget.RetroButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:minWidth="80dp"
+            android:drawableTop="@drawable/ic_back"
+            android:drawablePadding="0dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="6dp"
+            android:gravity="center"
+            android:text="BACK"
+            android:textSize="10sp" />
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:text="EQUALIZER"
+            android:textColor="@color/cyan_bright"
+            android:shadowColor="@color/cyan_glow"
+            android:shadowRadius="8"
+            android:shadowDx="0" android:shadowDy="0"
+            android:textSize="22sp"
+            android:letterSpacing="0.15"
+            android:fontFamily="@string/font_mono" />
+        <Button
+            android:id="@+id/btnEqToggle"
+            style="@style/Widget.RetroButton.Icon"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:minWidth="80dp"
+            android:text="OFF"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/eqContainer"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_panel_retro"
+        android:orientation="vertical"
+        android:padding="14dp"
+        app:layout_constraintTop_toBottomOf="@id/eqHeader"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <TextView
+            android:id="@+id/eqStatusText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="LOADING EQUALIZER..."
+            android:textColor="@color/cyan_dim"
+            android:textSize="14sp"
+            android:fontFamily="@string/font_mono"
+            android:letterSpacing="0.1" />
+
+        <LinearLayout
+            android:id="@+id/eqBandsRow"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:visibility="gone" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="+15 dB  ·  0 dB  ·  -15 dB"
+            android:textColor="@color/chrome_mid"
+            android:textSize="10sp"
+            android:fontFamily="@string/font_mono" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            android:background="@drawable/bg_panel_retro"
+            android:padding="8dp">
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="GAIN"
+                android:textColor="@color/cyan_bright"
+                android:shadowColor="@color/cyan_glow"
+                android:shadowRadius="6"
+                android:shadowDx="0" android:shadowDy="0"
+                android:textSize="14sp"
+                android:letterSpacing="0.1"
+                android:fontFamily="@string/font_mono" />
+            <SeekBar
+                android:id="@+id/gainSeekBar"
+                style="@style/Widget.RetroSeekBar"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:max="2000"
+                android:progress="0" />
+            <TextView
+                android:id="@+id/gainLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="+0 dB"
+                android:textColor="@color/cyan_bright"
+                android:textSize="14sp"
+                android:fontFamily="@string/font_mono"
+                android:fontFeatureSettings="tnum" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:text="Presets: FLAT · BASS · TREBLE · ROCK"
+            android:textColor="@color/chrome_light"
+            android:textSize="11sp"
+            android:fontFamily="@string/font_mono" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="horizontal"
+            android:weightSum="4">
+            <Button
+                android:id="@+id/btnPresetFlat"
+                style="@style/Widget.RetroButton.Icon"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="FLAT"
+                android:textSize="10sp"
+                android:minHeight="48dp" />
+            <Button
+                android:id="@+id/btnPresetBass"
+                style="@style/Widget.RetroButton.Icon"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="BASS"
+                android:textSize="10sp"
+                android:minHeight="48dp" />
+            <Button
+                android:id="@+id/btnPresetTreble"
+                style="@style/Widget.RetroButton.Icon"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:layout_marginEnd="4dp"
+                android:text="TREBLE"
+                android:textSize="10sp"
+                android:minHeight="48dp" />
+            <Button
+                android:id="@+id/btnPresetRock"
+                style="@style/Widget.RetroButton.Icon"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:text="ROCK"
+                android:textSize="10sp"
+                android:minHeight="48dp" />
+        </LinearLayout>
+    </LinearLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
