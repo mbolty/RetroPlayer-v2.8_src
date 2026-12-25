@@ -42,3 +42,6 @@ Consulta la guía detallada en [`ANDROID_BUILD.md`](ANDROID_BUILD.md):
 2. Abre la carpeta `android/` en **Android Studio** (**Open** → selecciona `android/`).
 3. Espera a que termine **Gradle Sync**.
 4. Ve a **Build > Build Bundle(s) / APK(s) > Build APK(s)** para generar `app-debug.apk`.
+## Modificar Colores 
+
+Para modificar los colores del marco metálico, efecto madera del fondo y demás, ir al archivo RetroThem.kt dentro de la carpeta ui
