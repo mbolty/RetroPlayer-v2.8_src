@@ -12,7 +12,7 @@ Reproductor de música para **autorradio Android (`minSdk 26` / `targetSdk 30`)*
 - **Amplia compatibilidad de formatos:** Reproducción de archivos locales **MP3, M4A, AAC, FLAC, WAV, OGG y OPUS** (con decodificador nativo integrado en Android para pistas `.opus` en hardware Rockchip).
 - **Explorador interno y USB para autorradio:** Acceso directo a memoria interna y unidades USB, escaneo automático de biblioteca, extracción nativa de carátulas y soporte para abrir pistas directamente desde exploradores externos.
 - **Reproducción continua y memoria de sesión:** Servicio en segundo plano, recuperación limpia de audio al suspender/encender el coche (ACC OFF/ON) y guardado automático de la pista y el segundo exacto de reproducción.
-
+- **Se ha reescrito la app en kotlin y se elimina las dependencias de webview.
 ## Requisitos de desarrollo
 
 - **Node.js** (18+) para compilar la interfaz web (`React + TypeScript + Vite + Tailwind CSS`).
