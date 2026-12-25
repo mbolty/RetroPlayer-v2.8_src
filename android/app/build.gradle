@@ -1,3 +1,4 @@
+// Configuración de compilación del módulo :app para 80sPlayer (100% Nativo Android, sin WebView)
 plugins {
     id 'com.android.application'
     id 'org.jetbrains.kotlin.android'
@@ -9,10 +10,12 @@ android {
 
     defaultConfig {
         applicationId "com.klangwerk84.cardeck"
+        // Android 8.0+ (Oreo), compatible con autorradios Rockchip PX5/PX6/UIS7862 y modernos
         minSdk 26
+        // targetSdk 30 mantiene máxima compatibilidad con rutas USB y MediaStore en autorradios
         targetSdk 30
-        versionCode 3
-        versionName "1.3"
+        versionCode 5
+        versionName "3.0"
     }
 
     buildTypes {
@@ -26,6 +29,7 @@ android {
     }
 
     compileOptions {
+        coreLibraryDesugaringEnabled true
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
@@ -35,6 +39,7 @@ android {
     }
 }
 
+// Fijamos versiones compatibles con compileSdk 34 para evitar que Gradle descargue librerías API 35+
 configurations.configureEach {
     resolutionStrategy {
         force 'androidx.core:core:1.13.1'
@@ -45,9 +50,22 @@ configurations.configureEach {
 }
 
 dependencies {
+    // Núcleo AndroidX y compatibilidad
     implementation 'androidx.core:core-ktx:1.13.1'
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.activity:activity-ktx:1.9.3'
-    implementation 'androidx.webkit:webkit:1.11.0'
+
+    // Listas recicladas de alto rendimiento para biblioteca y explorador USB (60 fps fluidos)
+    implementation 'androidx.recyclerview:recyclerview:1.3.2'
+
+    // MediaSessionCompat + controles de volante / notificaciones de coche
     implementation 'androidx.media:media:1.7.0'
+
+    // Motor de audio nativo Media3 (ExoPlayer) + decodificador FFmpeg C++ (tipo VLC)
+    // Soporta MP3, M4A, AAC, FLAC, OGG, OPUS, WAV, WMA, ALAC, AC3 directamente en hardware/C++
+    implementation 'androidx.media3:media3-exoplayer:1.3.1'
+    implementation 'org.jellyfin.media3:media3-ffmpeg-decoder:1.3.1+2'
+
+    // Desugaring de bibliotecas núcleo Java requerido por media3-ffmpeg-decoder
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
 }

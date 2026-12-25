@@ -17,9 +17,9 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /**
- * Hardware-accelerated native splash overlay rendered instantaneously on cold start
- * while Chromium WebView initializes underneath. Shows an iconic 1980s white audio
- * cassette with spinning toothed tape reels and "80'S PLAYER" centered on the label.
+ * Pantalla de arranque nativa acelerada por hardware que se muestra instantáneamente al abrir
+ * la app mientras se inicializa el motor de audio Media3 y los ajustes guardados.
+ * Dibuja un casete blanco clásico de los años 80 con bobinas dentadas giratorias y "80'S PLAYER".
  */
 class CassetteSplashView(context: Context) : View(context) {
 

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Color de fondo general de la ventana (negro profundo tipo chasis de coche) -->
     <color name="deck_bg">#060709</color>
 </resources>
