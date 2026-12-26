@@ -13,26 +13,6 @@ Reproductor de música para **autorradio Android (`minSdk 26` / `targetSdk 30`)*
 - **Explorador interno y USB para autorradio:** Acceso directo a memoria interna y unidades USB, escaneo automático de biblioteca, extracción nativa de carátulas y soporte para abrir pistas directamente desde exploradores externos.
 - **Reproducción continua y memoria de sesión:** Servicio en segundo plano, recuperación limpia de audio al suspender/encender el coche (ACC OFF/ON) y guardado automático de la pista y el segundo exacto de reproducción.
 - **Se ha reescrito la app en kotlin y se elimina las dependencias de webview.**
-## Requisitos de desarrollo
-
-- **Node.js** (18+) para compilar la interfaz web (`React + TypeScript + Vite + Tailwind CSS`).
-- **Android Studio** (SDK 34 / Gradle) para generar e instalar el APK en dispositivos Android 8.0+.
-
-## Comandos rápidos (Web y sincronización)
-
-```bash
-# Instalar dependencias
-npm install
-
-# Ejecutar en modo desarrollo en el navegador
-npm run dev
-
-# Verificar tipos TypeScript
-npm run lint
-
-# Compilar la web y sincronizarla con Android (android/app/src/main/assets/www/)
-npm run android:sync
-```
 
 ## Compilar el APK en Android Studio
 
